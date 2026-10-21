@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB POULTRY CONNECT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f6f3;color:#222}
+header{background:#171717;color:white;text-align:center;padding:28px 16px}
+header h1{margin:0;color:#d4af37;font-size:27px}
+header p{margin-bottom:0}
+main{max-width:650px;margin:22px auto;padding:0 15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 9px #0000000c}
+h2{margin-top:0}
+label{display:block;font-weight:bold;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:white}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#218548;color:white;font-size:16px;font-weight:bold;margin-top:15px}
+.price{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.gold{color:#987514;font-weight:bold}
+.total{font-size:21px;font-weight:bold;margin-top:16px}
+.note{font-size:13px;color:#666;line-height:1.5}
+footer{text-align:center;background:#171717;color:white;padding:20px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<h1>AB POULTRY CONNECT</h1>
+<p>AB POULTRY FARM · Lomé, Togo</p>
+<p><em>Notre passion, votre satisfaction !</em></p>
+</header>
+
+<main>
+<section class="card">
+<h2>Bienvenue chez nous !</h2>
+<p>Commandez vos poulets simplement auprès d’AB POULTRY FARM.</p>
+<div class="price"><span>Poulet vivant</span><span class="gold">3 500 F CFA</span></div>
+<div class="price"><span>Poulet préparé</span><span class="gold">4 000 F CFA</span></div>
+<p class="note">Prix indicatifs par poulet. La disponibilité et les frais de livraison doivent être confirmés par la ferme.</p>
+</section>
+
+<section class="card">
+<h2>Passer une commande</h2>
+<form id="commande">
+<label for="nom">Votre nom *</label>
+<input id="nom" required placeholder="Nom et prénom">
+
+<label for="telephone">Votre numéro de téléphone *</label>
+<input id="telephone" required type="tel" placeholder="Votre numéro">
+
+<label for="produit">Choisissez votre produit</label>
+<select id="produit">
+<option value="Poulet vivant" data-prix="3500">Poulet vivant — 3 500 F</option>
+<option value="Poulet préparé" data-prix="4000">Poulet préparé — 4 000 F</option>
+</select>
+
+<label for="quantite">Quantité</label>
+<input id="quantite" type="number" min="1" max="500" value="1" required>
+
+<div class="total">Total estimé : <span id="total">3 500 F CFA</span></div>
+
+<label for="date">Date souhaitée</label>
+<input id="date" type="date">
+
+<label for="reception">Réception de la commande</label>
+<select id="reception">
+<option>Retrait à la ferme</option>
+<option>Livraison à organiser</option>
+</select>
+
+<label for="quartier">Quartier ou lieu de livraison</label>
+<input id="quartier" placeholder="Ex. : Kpogan, Adidogomé...">
+
+<label for="notes">Précisions (facultatif)</label>
+<textarea id="notes" rows="3" placeholder="Informations complémentaires"></textarea>
+
+<button type="submit">Commander sur WhatsApp</button>
+</form>
+<p class="note">Votre commande sera préparée dans WhatsApp. Vérifiez le message puis appuyez sur Envoyer. La commande n’est confirmée qu’après réponse de la ferme.</p>
+</section>
+
+<section class="card">
+<h2>Contact</h2>
+<p><strong>AB POULTRY FARM</strong></p>
+<p>Lomé, Togo</p>
+<p>+228 96 30 75 76</p>
+</section>
+</main>
+
+<footer>
+<strong>AB POULTRY FARM</strong><br>
+Notre passion, votre satisfaction !
+</footer>
+
+<script>
+const produit=document.getElementById('produit');
+const quantite=document.getElementById('quantite');
+const total=document.getElementById('total');
+
+function calculer(){
+ const prix=Number(produit.selectedOptions[0].dataset.prix);
+ const q=Math.max(1,Math.min(500,Number(quantite.value)||1));
+ total.textContent=(prix*q).toLocaleString('fr-FR')+' F CFA';
+}
+produit.addEventListener('change',calculer);
+quantite.addEventListener('input',calculer);
+
+document.getElementById('commande').addEventListener('submit',function(e){
+ e.preventDefault();
+ const nom=document.getElementById('nom').value.trim();
+ const telephone=document.getElementById('telephone').value.trim();
+ const p=produit.value;
+ const q=Math.max(1,Math.min(500,Number(quantite.value)||1));
+ const prix=Number(produit.selectedOptions[0].dataset.prix);
+ const date=document.getElementById('date').value||'À convenir';
+ const reception=document.getElementById('reception').value;
+ const quartier=document.getElementById('quartier').value.trim()||'Non précisé';
+ const notes=document.getElementById('notes').value.trim()||'Aucune';
+ const message=`Bonjour AB POULTRY FARM ! Je souhaite passer une commande.\n\nNom : ${nom}\nTéléphone : ${telephone}\nProduit : ${p}\nQuantité : ${q}\nTotal estimé : ${(q*prix).toLocaleString('fr-FR')} F CFA\nDate souhaitée : ${date}\nRéception : ${reception}\nQuartier : ${quartier}\nPrécisions : ${notes}\n\nMerci de confirmer la disponibilité et le prix final.`;
+ window.location.href='https://wa.me/22896307576?text='+encodeURIComponent(message);
+});
+</script>
+</body>
+</html>
